@@ -1,5 +1,5 @@
 import { Color, Font, Size } from '../common/Tokens';
-import { Capsule, CapsuleStatus, ContentBlock } from '../model/Capsule';
+import { Capsule, CapsuleStatus, ContentBlock, hasCapsuleContent } from '../model/Capsule';
 import { TimeUtil } from '../common/TimeUtil';
 import { Routes, StoreKey } from '../common/Constants';
 import { HomePage } from './HomePage';
@@ -208,6 +208,11 @@ struct Index {
    */
   private async confirmSeal(): Promise<void> {
     const c = this.current;
+    if (c.title.trim().length === 0 || !hasCapsuleContent(c.blocks)) {
+      this.showSealSheet = false;
+      this.showToast('请填写标题和内容后再封存');
+      return;
+    }
     c.status = CapsuleStatus.Pending;
     if (c.id.length === 0) {
       c.id = `cap_${Date.now()}`;

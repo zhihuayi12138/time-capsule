@@ -181,9 +181,18 @@ export struct MinePage {
           // 数据
           this.groupTitle('数据')
           Column() {
-            this.rowArrow('备份与导出',
-              this.lastBackupAt > 0 ? '已备份' : '还没备份过',
-              () => this.onOpenBackup())
+            Row() {
+              Text('备份与导出').fontSize(Font.body).fontColor(Color.ink)
+              Blank()
+              Text(this.lastBackupAt > 0 ? '已备份' : '还没备份过')
+                .fontSize(Font.caption).fontColor(Color.muted2).margin({ right: 4 })
+              Text('›').fontSize(18).fontColor(Color.muted2)
+            }
+            .width('100%')
+            .height(52)
+            .padding({ left: 16, right: 16 })
+            .backgroundColor(Color.card)
+            .onClick(() => this.onOpenBackup())
           }
           .borderRadius(Size.radiusCard)
           .clip(true)

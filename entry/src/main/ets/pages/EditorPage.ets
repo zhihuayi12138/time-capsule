@@ -1,5 +1,5 @@
 import { Color, Font, Size } from '../common/Tokens';
-import { BlockType, Capsule, ContentBlock } from '../model/Capsule';
+import { BlockType, Capsule, ContentBlock, hasCapsuleContent } from '../model/Capsule';
 import { TimeUtil } from '../common/TimeUtil';
 import { NavBar, PrimaryButton } from '../view/CommonViews';
 import { MediaRepo } from '../data/MediaRepo';
@@ -84,7 +84,7 @@ export struct EditorPage {
   }
 
   private canSeal(): boolean {
-    return this.title.trim().length > 0 && this.blocks.length > 0;
+    return this.title.trim().length > 0 && hasCapsuleContent(this.blocks);
   }
 
   /**

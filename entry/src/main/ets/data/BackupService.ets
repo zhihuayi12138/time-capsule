@@ -170,6 +170,9 @@ export class BackupService {
             names.push(BackupService.q(n === undefined ? '' : n));
           }
           parts.push(`"names":[${names.join(',')}]`);
+        } else if (b.type === BlockType.Audio && b.audioUri !== undefined) {
+          const name = nameMap.get(b.audioUri);
+          parts.push(`"names":[${BackupService.q(name === undefined ? '' : name)}]`);
         }
         if (b.duration !== undefined) {
           parts.push(`"duration":${b.duration}`);

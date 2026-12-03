@@ -33,6 +33,19 @@ export interface ContentBlock {
   order: number;
 }
 
+/** 至少有一个实际内容，空文字块和空媒体块不能作为封存内容。 */
+export function hasCapsuleContent(blocks: ContentBlock[]): boolean {
+  return blocks.some((block: ContentBlock) => {
+    if (block.type === BlockType.Text) {
+      return block.text !== undefined && block.text.trim().length > 0;
+    }
+    if (block.type === BlockType.Image) {
+      return block.uris !== undefined && block.uris.some((uri: string) => uri.trim().length > 0);
+    }
+    return block.type === BlockType.Audio && block.audioUri !== undefined && block.audioUri.trim().length > 0;
+  });
+}
+
 export interface Capsule {
   id: string;
   title: string;
