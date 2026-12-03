@@ -61,3 +61,7 @@ shots_raw/
 tmp_*.png
 tmp_*.jpeg
 tools/_*.py
+
+# 临时构建/调试目录
+/build_tmp/
+/_incoming/
