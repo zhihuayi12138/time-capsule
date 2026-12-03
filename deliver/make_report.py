@@ -4,6 +4,7 @@
 所有定位按段落文本匹配（模板段落索引会随删页漂移，不能用硬编号）。
 """
 import os
+import copy
 import docx
 from docx.shared import Cm, Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -404,6 +405,15 @@ for k in range(4):
 title, fname, duty, result = shots[4]
 anchor = res_slots[3]._p
 h2el = new_para_after(anchor, 'Heading 2', title)
+# 4.5 需要和其他 4.x 一样参与自动编号：拷一份 4.1 的 numPr
+srcp = head_slots[0]._p.pPr
+if srcp is not None and srcp.numPr is not None:
+    _h2p = Paragraph(h2el, res_slots[3]._parent)._p
+    if _h2p.pPr is None:
+        _h2p.get_or_add_pPr()
+    if _h2p.pPr.numPr is not None:
+        _h2p.pPr.remove(_h2p.pPr.numPr)
+    _h2p.pPr.append(copy.deepcopy(srcp.numPr))
 figel = new_para_after(h2el, 'Figure Slot')
 capel = new_para_after(figel, 'Caption', '图7 ' + title)
 dutyel = new_para_after(capel, 'Form Text', duty)
