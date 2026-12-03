@@ -52,3 +52,12 @@ t*.jpeg
 lg.json
 _bk.zip
 out/
+
+# 交付物打包中间目录（不纳入仓库）
+/deliver_pkg
+
+# 本地截图/布局 dump 临时件
+shots_raw/
+tmp_*.png
+tmp_*.jpeg
+tools/_*.py

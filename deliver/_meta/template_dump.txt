@@ -1,0 +1,203 @@
+SECTIONS: 3
+  sec0 page=7560310x10692130 margins L899795 R899795 T899795 B899795
+  sec1 page=7560310x10692130 margins L899795 R899795 T899795 B899795
+  sec2 page=7560310x10692130 margins L899795 R899795 T899795 B899795
+PARAGRAPHS: 146
+[P000] style='Normal' align=CENTER (1) | 
+[P001] style='Title' align=None | 移动应用开发课程设计报告
+[P002] style='Subtitle' align=None | 2026—2027学年
+[P003] style='Subtitle' align=None | 作品名称
+[P004] style='Front Title' align=None | 【填写实际应用名称】
+[P005] style='Form Text' align=None | 学校名称：	【填写学校全称】
+[P006] style='Form Text' align=None | 班级：	【填写班级】
+[P007] style='Form Text' align=None | 学号：	【填写学号】
+[P008] style='Form Text' align=None | 姓名：	【填写姓名】
+[P009] style='Form Text' align=None | 任课教师：	刘鹤鸣
+[P010] style='Form Text' align=None | 完成日期：	【填写年、月、日】
+[P011] style='Normal' align=None | 
+[P012] style='Front Title' align=None | 模板使用与排版说明
+[P013] style='Form Text' align=None | 本模板用于本科“移动应用开发”课程设计报告。保留六章正文结构，按实际项目填写。正文建议3500—5000字，提交DOCX与PDF。材料数量、提交方式和考核安排见配套要求。
+[P014] style='Instruction' align=None | 填写方法：灰色文字为填写提示或占位内容，请替换为实际内容并设置为黑色。插图使用嵌入型；按实际截图大小扩展页面，保证文字清楚；不要用空格或连续回车调整位置。
+[P015] style='Instruction' align=None | 目录更新：完成编辑后，在Word中右键目录并选择“更新域—更新整个目录”，然后导出PDF，检查页码与正文一致。正文可随内容自然扩展。
+[P016] style='Instruction' align=None | 提交前删除本页及其末尾的分页符，并删除正文中的填写提示、占位文字和无实际内容的示例。保留下一页的本人声明。
+[P017] style='Normal' align=None | 
+[P018] style='Front Title' align=None | 本人声明
+[P019] style='Normal' align=None | 本报告所述工作、测试结果和开发记录真实，引用的资料、第三方资源及AI辅助内容已注明来源和本人完成部分。本人对报告内容负责，并能够说明主要设计及代码实现。
+[P020] style='Form Text' align=None | 本人签名：________________    日期：________年____月____日
+[P021] style='Form Text' align=None | 工程最终版本标识：【填写版本号或提交标识】
+[P022] style='Instruction' align=None | 报告、工程、测试记录及演示材料应对应同一最终版本。
+[P023] style='Normal' align=None | 
+[P024] style='Front Title' align=None | 目录
+[P025] style='TOC 1' align=None | 第1章 选题背景与需求分析	1
+[P026] style='TOC 2' align=None | 1.1 选题背景与目标用户	1
+[P027] style='TOC 2' align=None | 1.2 核心需求与验收结果	1
+[P028] style='TOC 1' align=None | 第2章 系统功能设计与模块划分	2
+[P029] style='TOC 2' align=None | 2.1 整体功能与页面导航	2
+[P030] style='TOC 2' align=None | 2.2 模块与数据职责	2
+[P031] style='TOC 1' align=None | 第3章 关键技术与实现说明	3
+[P032] style='TOC 2' align=None | 3.1 核心功能的实现过程	3
+[P033] style='TOC 2' align=None | 3.2 关键技术选择及依据	3
+[P034] style='TOC 2' align=None | 3.3 开发问题与解决方法	4
+[P035] style='TOC 2' align=None | 3.4 资源使用与本人完成情况	5
+[P036] style='TOC 1' align=None | 第4章 界面设计展示与说明	6
+[P037] style='TOC 2' align=None | 4.1 【填写页面或状态名称】	6
+[P038] style='TOC 2' align=None | 4.2 【填写页面或状态名称】	6
+[P039] style='TOC 2' align=None | 4.3 【填写页面或状态名称】	7
+[P040] style='TOC 2' align=None | 4.4 【填写页面或状态名称】	7
+[P041] style='TOC 1' align=None | 第5章 测试验证与质量改进	8
+[P042] style='TOC 2' align=None | 5.1 测试环境与版本	8
+[P043] style='TOC 2' align=None | 5.2 测试记录	8
+[P044] style='TOC 2' align=None | 5.3 用户试用与改进	9
+[P045] style='TOC 1' align=None | 第6章 总结与心得体会	10
+[P046] style='TOC 2' align=None | 6.1 主要收获	10
+[P047] style='TOC 2' align=None | 6.2 不足与改进计划	10
+[P048] style='TOC 1' align=None | 参考文献与第三方资源	11
+[P049] style='TOC 1' align=None | 附录A 需求实现与验证对应表	12
+[P050] style='TOC 1' align=None | 附录B 主要开发决策	12
+[P051] style='Normal' align=None | 
+[P052] style='Heading 1' align=None | 选题背景与需求分析
+[P053] style='Heading 2' align=None | 选题背景与目标用户
+[P054] style='Instruction' align=None | 说明目标用户、使用场景及调研结论。与立项目标存在调整的，写明内容及原因。
+[P055] style='Form Text' align=None | 项目定位：【请填写并删除占位文字】
+[P056] style='Form Text' align=None | 调研依据与结论：【请填写并删除占位文字】
+[P057] style='Form Text' align=None | 与立项相比的调整及原因：【请填写并删除占位文字】
+[P058] style='Heading 2' align=None | 核心需求与验收结果
+[P059] style='Caption' align=None | 表1 核心需求与验收结果
+[P060] style='Heading 1' align=None | 系统功能设计与模块划分
+[P061] style='Heading 2' align=None | 整体功能与页面导航
+[P062] style='Instruction' align=None | 插入功能结构图及页面或主要操作流程图，说明模块、页面和组件之间的关系。
+[P063] style='Figure Slot' align=None | 【在此插入功能结构图】
+[P064] style='Caption' align=None | 图1 功能结构图
+[P065] style='Figure Slot' align=None | 【在此插入页面导航图】
+[P066] style='Caption' align=None | 图2 页面导航图
+[P067] style='Heading 2' align=None | 模块与数据职责
+[P068] style='Caption' align=None | 表2 模块与数据职责
+[P069] style='Instruction' align=None | 说明核心数据的字段、含义、来源及处理方式；涉及保存或接口调用的，说明相应实现。
+[P070] style='Heading 1' align=None | 关键技术与实现说明
+[P071] style='Instruction' align=None | 本章结合实际工程说明核心功能、技术选择及问题处理。代码片段注明文件和方法；同一实现可在其他章节引用，不重复粘贴。
+[P072] style='Heading 2' align=None | 核心功能的实现过程
+[P073] style='Form Text' align=None | 代表性核心功能及用户任务：【填写功能名称、输入和可观察结果】
+[P074] style='Form Text' align=None | 源码位置及必要片段：【填写源文件、类或方法，并解释关键代码】
+[P075] style='Form Text' align=None | 执行过程与测试结果：【说明输入、业务处理、数据变化和结果反馈，引用测试编号】
+[P076] style='Heading 2' align=None | 关键技术选择及依据
+[P077] style='Instruction' align=None | 说明所采用技术解决的问题、选择理由及验证结果。具体设计决策可与附录B相互引用。
+[P078] style='Form Text' align=None | 技术选择与需求：【填写所用技术、对应需求及选择理由】
+[P079] style='Form Text' align=None | 相关实现：【引用3.1中的代码位置，或补充其他关键实现】
+[P080] style='Form Text' align=None | 方案比较与验证结果：【填写主要备选方案、采用理由及测试编号】
+[P081] style='Heading 2' align=None | 开发问题与解决方法
+[P082] style='Instruction' align=None | 记录至少2个开发问题，其中至少1个为程序缺陷或功能异常。各项说明可引用日志、代码差异及测试编号。
+[P083] style='Heading 3' align=None | 问题P1
+[P084] style='Form Text' align=None | 现象与复现步骤：【请填写并删除占位文字】
+[P085] style='Form Text' align=None | 定位依据与原因：【请填写并删除占位文字】
+[P086] style='Form Text' align=None | 修改的文件及方法：【请填写并删除占位文字】
+[P087] style='Form Text' align=None | 修复结果与回归测试编号：【请填写并删除占位文字】
+[P088] style='Heading 3' align=None | 问题P2
+[P089] style='Form Text' align=None | 现象与复现步骤：【请填写并删除占位文字】
+[P090] style='Form Text' align=None | 定位依据与原因：【请填写并删除占位文字】
+[P091] style='Form Text' align=None | 修改的文件及方法：【请填写并删除占位文字】
+[P092] style='Form Text' align=None | 修复结果与回归测试编号：【请填写并删除占位文字】
+[P093] style='Heading 2' align=None | 资源使用与本人完成情况
+[P094] style='Instruction' align=None | 概述所用资源或工具及本人完成部分，引用prompt.md中的代表性J编号并说明结论。完整过程不重复粘贴。
+[P095] style='Caption' align=None | 表3 资源使用与本人完成情况
+[P096] style='Form Text' align=None | 代表性决策摘要：【说明本人选择、理由和验证结论，引用prompt.md中的J编号】
+[P097] style='Instruction' align=None | 完整记录见工程根目录prompt.md。仅用于润色或未使用AI的，据实说明。
+[P098] style='Heading 1' align=None | 界面设计展示与说明
+[P099] style='Instruction' align=None | 插入4—6张最终版本运行截图，说明页面用途、操作条件和结果，包含至少一种异常状态。图片须清晰可读。
+[P100] style='Heading 2' align=None | 【填写页面或状态名称】
+[P101] style='Figure Slot' align=None | 【在此插入最终版本实际运行截图】
+[P102] style='Caption' align=None | 图3 【填写页面或状态名称】
+[P103] style='Form Text' align=None | 页面职责与操作条件：【请填写并删除占位文字】
+[P104] style='Form Text' align=None | 运行结果及相关测试编号：【请填写并删除占位文字】
+[P105] style='Heading 2' align=None | 【填写页面或状态名称】
+[P106] style='Figure Slot' align=None | 【在此插入最终版本实际运行截图】
+[P107] style='Caption' align=None | 图4 【填写页面或状态名称】
+[P108] style='Form Text' align=None | 页面职责与操作条件：【请填写并删除占位文字】
+[P109] style='Form Text' align=None | 运行结果及相关测试编号：【请填写并删除占位文字】
+[P110] style='Heading 2' align=None | 【填写页面或状态名称】
+[P111] style='Figure Slot' align=None | 【在此插入最终版本实际运行截图】
+[P112] style='Caption' align=None | 图5 【填写页面或状态名称】
+[P113] style='Form Text' align=None | 页面职责与操作条件：【请填写并删除占位文字】
+[P114] style='Form Text' align=None | 运行结果及相关测试编号：【请填写并删除占位文字】
+[P115] style='Heading 2' align=None | 【填写页面或状态名称】
+[P116] style='Figure Slot' align=None | 【在此插入最终版本实际运行截图】
+[P117] style='Caption' align=None | 图6 【填写页面或状态名称】
+[P118] style='Form Text' align=None | 页面职责与操作条件：【请填写并删除占位文字】
+[P119] style='Form Text' align=None | 运行结果及相关测试编号：【请填写并删除占位文字】
+[P120] style='Instruction' align=None | 可按实际需要增加第5、6张截图。设计原型应标注为原型。
+[P121] style='Heading 1' align=None | 测试验证与质量改进
+[P122] style='Heading 2' align=None | 测试环境与版本
+[P123] style='Form Text' align=None | 测试环境与工程版本：【填写DevEco、SDK/API、设备、系统及工程版本】
+[P124] style='Heading 2' align=None | 测试记录
+[P125] style='Instruction' align=None | T01—T04记录正常业务，T05—T08记录异常与边界，T09—T10记录业务规则与结果一致性，T11—T12记录回归测试。填写实际执行结果；表格可跨页延续。
+[P126] style='Caption' align=None | 表4 测试记录
+[P127] style='Heading 2' align=None | 用户试用与改进
+[P128] style='Caption' align=None | 表5 用户试用与改进
+[P129] style='Form Text' align=None | 仍未通过的测试与影响范围：【请填写并删除占位文字】
+[P130] style='Heading 1' align=None | 总结与心得体会
+[P131] style='Heading 2' align=None | 主要收获
+[P132] style='Instruction' align=None | 结合本项目说明已掌握的具体方法、主要收获及仍需改进的方面。
+[P133] style='Form Text' align=None | 完成工作与主要收获：【请填写并删除占位文字】
+[P134] style='Heading 2' align=None | 不足与改进计划
+[P135] style='Form Text' align=None | 已知局限及用户影响：【请填写并删除占位文字】
+[P136] style='Form Text' align=None | 按优先级排列的改进计划：【请填写并删除占位文字】
+[P137] style='Heading 1' align=None | 参考文献与第三方资源
+[P138] style='Instruction' align=None | 按正文首次引用顺序列出资料，并以[1]、[2]等标注。文献写明作者、题名及出处；网页、开源项目和第三方资源写明名称、链接、访问日期与使用位置。
+[P139] style='Reference' align=None | [1] 【请填写并删除占位文字】
+[P140] style='Reference' align=None | [2] 【请填写并删除占位文字】
+[P141] style='Heading 1' align=None | 附录A 需求实现与验证对应表
+[P142] style='Caption' align=None | 表6 需求实现与验证对应表
+[P143] style='Heading 1' align=None | 附录B 主要开发决策
+[P144] style='Caption' align=None | 表7 主要开发决策
+[P145] style='Instruction' align=None | 本表为决策索引，J编号应与prompt.md一致；只列摘要、代码或测试编号及详细记录位置。
+TABLES: 8
+=== TABLE 0  rows=7 cols=2 style='Normal Table'
+  R0(2): 项目 || 格式要求
+  R1(2): 页面 || A4；上下左右页边距均为2.5厘米。
+  R2(2): 正文 || 中文宋体小四号；英文及数字Times New Roman；1.5倍行距；首行缩进2字符。
+  R3(2): 标题 || 一级黑体三号；二级黑体四号；三级黑体小四号。使用内置标题样式及自动编号。
+  R4(2): 图表 || 图题在图下，表题在表上；题注、表内文字五号。图与表分别连续编号，表格跨页重复表头。
+  R5(2): 代码与引用 || 代码使用Code样式，英文等宽字体10磅；标注源文件与方法。参考资料使用悬挂缩进。
+  R6(2): 页码与目录 || 封面无页码；前置部分用罗马数字；正文从1重新编号。目录由标题样式生成，修改后更新整个目录。
+=== TABLE 1  rows=4 cols=4 style='Normal Table'
+  R0(4): 编号 || 用户需求及依据 || 对应核心功能 || 可观察的验收结果
+  R1(4): R1 || 【填写】 || F1【填写】 || 【填写具体输入与结果】
+  R2(4): R2 || 【填写】 || F2【填写】 || 【填写具体输入与结果】
+  R3(4): R3 || 【填写】 || F3【填写】 || 【填写具体输入与结果】
+=== TABLE 2  rows=4 cols=4 style='Normal Table'
+  R0(4): 模块或页面 || 主要职责 || 读写的核心数据 || 与其他模块的关系
+  R1(4): 【填写】 || 【填写】 || 【填写】 || 【填写】
+  R2(4): 【填写】 || 【填写】 || 【填写】 || 【填写】
+  R3(4): 【填写】 || 【填写】 || 【填写】 || 【填写】
+=== TABLE 3  rows=3 cols=4 style='Normal Table'
+  R0(4): 工作内容与位置 || 资源或工具及用途 || 本人完成与检查 || 验证结果
+  R1(4): 【填写工作内容】 || 【填写】 || 【填写】 || 【填写】
+  R2(4): 【可按实际情况增减】 || 【填写】 || 【填写】 || 【填写】
+=== TABLE 4  rows=13 cols=5 style='Normal Table'
+  R0(5): 编号 || 前置条件与步骤 || 预期结果 || 实际结果与记录位置 || 判定
+  R1(5): T01 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R2(5): T02 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R3(5): T03 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R4(5): T04 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R5(5): T05 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R6(5): T06 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R7(5): T07 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R8(5): T08 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R9(5): T09 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R10(5): T10 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R11(5): T11 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+  R12(5): T12 || 【填写】 || 【填写】 || 【填写实际结果】 || 【填】
+=== TABLE 5  rows=3 cols=4 style='Normal Table'
+  R0(4): 试用者匿名特征 || 完成的用户任务 || 反馈或观察 || 本人改进或取舍
+  R1(4): U1【填写】 || 【填写】 || 【填写】 || 【填写】
+  R2(4): U2【填写】 || 【填写】 || 【填写】 || 【填写】
+=== TABLE 6  rows=4 cols=4 style='Normal Table'
+  R0(4): 需求 || 功能与页面 || 源码文件与方法 || 测试编号
+  R1(4): R1 || 【填写】 || 【填写】 || 【填写】
+  R2(4): R2 || 【填写】 || 【填写】 || 【填写】
+  R3(4): R3 || 【填写】 || 【填写】 || 【填写】
+=== TABLE 7  rows=4 cols=4 style='Normal Table'
+  R0(4): 决策 || 主题与本人选择摘要 || 代码或测试编号 || 详细记录位置
+  R1(4): J1 || 【填写】 || 【填写】 || prompt.md中J1
+  R2(4): J2 || 【填写】 || 【填写】 || prompt.md中J2
+  R3(4): J3 || 【填写】 || 【填写】 || prompt.md中J3
+INLINE SHAPES: 1

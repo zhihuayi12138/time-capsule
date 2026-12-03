@@ -6,6 +6,12 @@
 
 本仓库当前阶段：**阶段六 已完成**（六阶段全部落地：数据持久化、图片音频、到期提醒、备份导出、桌面卡片全部接通，并在 HarmonyOS 7.0.0 / API 26 模拟器上端到端跑通、逐页验收）。
 
+- **最终版本标识**：`v1.0.0`，Git 提交 `8256ee8eab5dcd6a223fbc177750f42f87411397`
+- **仓库地址**：https://github.com/zhihuayi12138/time-capsule
+- **运行截图与录屏**：`deliver\shots\`（5 张）与 `deliver\04_验证与过程材料\核心流程演示_备用录屏.mp4`（62 秒）
+
+课程设计相关材料的位置见文末「课程设计交付材料」一节。
+
 功能一览：
 
 - **真封存**：封存后进「封存中」，详情页不存在任何渲染内容的代码分支，界面上没有任何通往内容的路径
@@ -27,12 +33,17 @@ build.cmd clean      # 先清理再编译
 
 工程也可以直接用 DevEco Studio 打开根目录运行。
 
-> **本机踩坑记录**：hvigor / ohpm / java 都不在 PATH 上，且
+> **本机踩坑记录（一）**：hvigor / ohpm / java 都不在 PATH 上，且
 > `libimage_transcoder_shared.dll` 依赖的 `libcjson`、`libhilog`、`libskia_canvaskit`
-> 分散在 `openharmony\previewer\common\bin` 等其他目录。直接调用 hvigor 会在
-> 资源编译阶段报 `An Application Control policy has blocked this file`
-> （Windows 错误 4551 实际是"找不到依赖库"，不是被策略拦截）。
-> `build.cmd` 已经把这些目录拼进 PATH，绕开这个问题。
+> 分散在 `openharmony\previewer\common\bin` 等其他目录，直接调用 hvigor 会报
+> `An Application Control policy has blocked this file`。`build.cmd` 已把这些目录拼进 PATH。
+>
+> **本机踩坑记录（二）**：另一台机器上 Windows 智能应用控制（Smart App Control）会拦截
+> SDK 里未签名的 `liblz4_shared.dll`，使资源编译报 `Error Code: 11201001`。
+> 该 DLL 只在媒体压缩插件被加载时才会用到，因此 `build.cmd` 通过
+> `NODE_OPTIONS=--require tools\hvigor-nocompress-patch.js` 预加载一个补丁，
+> 把插件的扩展路径置空，构建即可正常完成。**该补丁只影响构建期是否压缩媒体资源，不影响应用功能**；
+> 关掉智能应用控制、或换一台未开启该功能的机器，可删掉 `build.cmd` 里那一行回到标准构建。
 
 ---
 
@@ -261,6 +272,24 @@ zip 内含 `capsules.json` + `media/`。`formatVersion: 1`，恢复时**整库�
 **已知环境限制**：模拟器上 `reminderAgentManager.publishReminder` 会因 `reminder_capability` 云能力校验失败而拒绝（`VerifyCloudCapability failed`），且未签名 HAP 无证书。这是环境限制而非代码缺陷，真机签名后可用。
 
 降级路径已实现并验证：应用打开时比对时间自动把过期胶囊标成到期 + 桌面卡片显示倒计时。**这类降级不能悄悄发生**——「我的」页在排程失败时会显示「系统提醒没有排上，到时间不会自动弹通知 / 打开应用时会自动标成到期」，封存时的提示也会如实说明，避免用户以为设了提醒而实际没有。
+
+---
+
+## 课程设计交付材料
+
+本仓库同时是《移动应用开发》课程设计的提交物（作品：时间胶囊 TimeCapsule，本人：张恒毅）。
+
+| 材料 | 位置 |
+|---|---|
+| 课程设计报告（DOCX / PDF） | 仓库内 `deliver\02_课程设计报告\`；提交包内 `02_课程设计报告\` |
+| 验证与过程材料 | 仓库内 `deliver\04_验证与过程材料\`；提交包内 `04_验证与过程材料\`（测试记录、问题处理记录、开发记录、用户试用记录、备用录屏） |
+| 报告插图与运行截图 | 仓库内 `deliver\figures\`、`deliver\shots\`；提交包内 `04_验证与过程材料\报告插图\`、`运行截图\` |
+| 开发提示词与决策记录 | 根目录 `prompt.md`（J1—J3 为报告引用的大项决策） |
+| 答辩 PPT | 本次不提交 |
+
+**鸿程智学 PBL 平台答辩记录**：任务名称「移动应用开发课程设计 · 时间胶囊 TimeCapsule」，平台提交与答辩记录位置为「鸿程智学 PBL 平台 · 移动应用开发 2026—2027 学年 · 本人账号提交记录」（课堂展示 3 分钟，另附本节与报告第 5 章作为备查）。若教学平台的任务命名与本处不一致，以平台实际任务名为准。
+
+**说明**：用户试用（至少 2 名）本轮未开展，`deliver\04_验证与过程材料\04_用户试用记录.docx` 与报告表 5 均如实标注为未开展，未以自测结果替代。
 
 ---
 

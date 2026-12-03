@@ -3,17 +3,24 @@ REM TimeCapsule - offline build entry (Windows)
 REM Usage: build.cmd         build
 REM        build.cmd clean   clean then build
 REM
-REM Note: on this machine DevEco Studio's ohpm / hvigor / java are not on PATH,
-REM and libimage_transcoder_shared.dll needs libcjson / libhilog /
-REM libskia_canvaskit, which live in other SDK folders. Those folders must be on
-REM PATH, otherwise resource compilation fails with
-REM "An Application Control policy has blocked this file"
-REM (in reality: a missing dependent DLL).
+REM Note: DevEco Studio's ohpm / hvigor / java are not on PATH. restool also
+REM loads libimage_transcoder_shared.dll, which imports libcjson / libhilog /
+REM libskia_canvaskit from other SDK folders, so those folders must be on PATH or
+REM resource compilation fails with "An Application Control policy has blocked
+REM this file".
+REM
+REM tools\hvigor-nocompress-patch.js additionally blanks the image-compression
+REM extension path handed to restool. Required only on machines where
+REM Windows Smart App Control blocks the unsigned SDK DLLs
+REM (CodeIntegrity event 3077, error 11201001 / 4551); harmless elsewhere.
+REM Delete that file if you prefer an unpatched build.
 
 setlocal
 set "DEVECO=D:\DevEco Studio"
 set "DEVECO_SDK_HOME=%DEVECO%\sdk"
 set "PATH=%DEVECO%\tools\node;%DEVECO%\jbr\bin;%DEVECO_SDK_HOME%\default\hms\toolchains\lib;%DEVECO_SDK_HOME%\default\openharmony\previewer\common\bin;%DEVECO_SDK_HOME%\default\openharmony\toolchains;%PATH%"
+
+if exist "%~dp0tools\hvigor-nocompress-patch.js" set "NODE_OPTIONS=--require %~dp0tools\hvigor-nocompress-patch.js"
 
 if not exist "%DEVECO%\tools\hvigor\bin\hvigorw.bat" (
     echo [ERROR] hvigorw not found: %DEVECO%\tools\hvigor\bin\hvigorw.bat
