@@ -15,7 +15,7 @@ PKG = os.path.join(PKG_ROOT, "课程设计提交包")
 PROJ_EXCLUDE_DIRS = {
     "build", ".hvigor", ".idea", ".appanalyzer", "oh_modules", "node_modules",
     "__pycache__", ".preview", ".test", "build_tmp", "deliver", "deliver_pkg",
-    "shots_raw", ".git",
+    "shots_raw", ".git", "_incoming",
 }
 PROJ_EXCLUDE_FILES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 PROJ_EXCLUDE_SUFFIX = (".hap", ".hsp", ".har", ".pyc", ".log", ".tmp")
