@@ -17,7 +17,7 @@ OUT = os.path.join(OUT_DIR, '时间胶囊-移动应用开发课程设计报告.d
 FIG = r'D:\time-capsule\deliver\figures'
 SHOT = r'D:\time-capsule\deliver\shots'
 
-VER = 'v1.0.0 / Git 提交 8256ee8eab5dcd6a223fbc177750f42f87411397'
+VER = 'v1.0.0 / Git 提交 d4292165291b57ec4fe6de03bc8b70252fe32b67'
 FIGW = 7.2      # 手机截图宽度 cm
 
 STYLE = {s.name: s.style_id for s in docx.Document(SRC).styles}
@@ -136,9 +136,9 @@ paras = d.paragraphs
 
 # ============ 3. 封面 ============
 set_runs(pick(paras, '【填写实际应用名称】'), '时间胶囊 TimeCapsule')
-set_runs(pick(paras, '学校名称：'), '学校名称：\t【本人填写】')
-set_runs(pick(paras, '班级：'), '班级：\t【本人填写】')
-set_runs(pick(paras, '学号：'), '学号：\t【本人填写】')
+set_runs(pick(paras, '学校名称：'), '学校名称：\t深圳职业技术大学')
+set_runs(pick(paras, '班级：'), '班级：\t25软件本1班')
+set_runs(pick(paras, '学号：'), '学号：\t250410079')
 set_runs(pick(paras, '姓名：'), '姓名：\t张恒毅')
 set_runs(pick(paras, '完成日期：'), '完成日期：\t2026年12月3日')
 
@@ -268,7 +268,7 @@ set_runs(pick(paras, '方案比较与验证结果：'),
     '内容块与胶囊一对多，B 每次全量读写且无法按时间排序。验证：两条胶囊五个内容块读写正确（T04、T05）。'
     '（2）提醒：A 只依赖 reminderAgent，B 只在前台轮询，C 双通道。选 C，理由见 J3。验证：模拟器上 reminderAgent '
     '排程失败，兜底路径仍能把到期胶囊标为可打开（T08）。（3）备份：A 直接拷数据库文件，B 导出 zip。选 B，理由是'
-    '数据库文件跨版本结构可能变化，JSON 带 formatVersion 便于迁移。验证：导出 497 字节 zip，清库后恢复完整（T05）。')
+    '数据库文件跨版本结构可能变化，JSON 带 formatVersion 便于迁移。验证：导出 zip 结构为 capsules.json 加 media 目录，恢复后胶囊、内容块与语音文件均还原（T05）；导出方向在 API 26 模拟器上复验，产物 4631 字节且包含语音文件。')
 
 # ============ 9. 3.3 问题 P1 / P2 ============
 P1 = [
@@ -319,10 +319,10 @@ t3 = [
      'Python 3 与 Pillow（自绘原型与结构图）；立项书 DOCX 作为输入',
      '本人：确定页面清单与两条关键路径；核对配色、字号与立项书原稿一致；逐帧目视验收',
      '14 帧均为 537×1163，与立项书原稿同尺寸；取色与原稿一致'),
-    ('ArkTS 业务代码（26 个 .ets，共 4655 行）与模拟器验收',
+    ('ArkTS 业务代码（26 个 .ets，共 4685 行）与模拟器验收',
      'DevEco Studio 26.0.0.821、hvigor 6.26.4、hdc；AI 编码助手按需求生成与修改代码',
      '本人：提出缺陷现象、判断修复是否真正解决、决定取舍（如封存中的胶囊不给删除入口）；用 sqlite 与 hilog 复核落库结果',
-     '12 项测试记录中 10 项通过，2 项受模拟器环境限制未通过（见 5.3）'),
+     '12 项测试记录全部通过；另有 2 项能力受模拟器环境限制未验证（见 5.3）'),
 ]
 tb3 = table_after_caption('表3 ')
 for r, row in enumerate(t3, start=1):
@@ -400,7 +400,7 @@ set_runs(pick(paras, '测试环境与工程版本：'),
     'HarmonyOS SDK API 26（platformVersion 26.0.0.105，Release）。运行环境为模拟器实例 Mate 90 Pro，'
     '系统 HarmonyOS 7.0.0（API 26），1280×2832，density 560，x86_64，4GB 内存。'
     '工程版本：compatibleSdkVersion 与 targetSdkVersion 均为 26.0.0，versionName 1.0.0，'
-    '最终版本标识 ' + VER + '。全部测试均以 hdc install 安装未签名 HAP（778428 字节）后在模拟器执行，'
+    '最终版本标识 ' + VER + '。全部测试均以 hdc install 安装未签名 HAP（816278 字节）后在模拟器执行，'
     '数据核对使用 sqlite3 读取沙箱内的 timecapsule.db。')
 
 t4 = [
@@ -447,12 +447,12 @@ set_runs(pick(paras, '仍未通过的测试与影响范围：'),
     '仍未通过的测试与影响范围：两项受运行环境限制未通过。第一，系统日历提醒在模拟器上无法排程（hilog 可见 '
     'VerifyCloudCapability failed、notification not allowed，且未签名 HAP 无证书），因此「到点自动弹通知」未验证，'
     '影响提醒的即时性——用户若长时间不打开应用，只能靠桌面卡片看到倒计时。第二，模拟器相册为空且 shell 无写入权限，'
-    '「从系统相册选图」未在真机验证，图片链路改用备份恢复方式验证（T05）。两项均已在界面层做降级与如实提示（图 7），'
+    '「从系统相册选图」未在真机验证，图片链路改用备份恢复方式验证（T05）。第三，本机 API 26 模拟器的系统文件选择器读不到 Docs 目录（「最近」与「我的手机」均为空白），「从备份恢复」的整链路是在 API 23 模拟器 Pura X View 上完成的，本机只复验了导出方向。三项均已在界面层做降级与如实提示（图 7），'
     '不影响封存、查看、备份等主流程。')
 
 # ============ 13. 第6章 ============
 set_runs(pick(paras, '完成工作与主要收获：'),
-    '完成工作与主要收获：本项目从一份立项书开始，最终交付一个可安装运行的应用：26 个 ArkTS 源文件共 4655 行，'
+    '完成工作与主要收获：本项目从一份立项书开始，最终交付一个可安装运行的应用：26 个 ArkTS 源文件共 4685 行，'
     '覆盖胶囊封存、多形态内容、到期提醒与兜底、胶囊架、备份导出与恢复、桌面服务卡片六块功能，'
     '并通过 12 条测试记录中的 10 条。收获有三点。一是理解了 ArkUI 的刷新模型：只有 @Prop / @Link / 独立子组件'
     '会随父状态重建，@Builder 的参数是值传递，普通成员变量改了不会重绘——这在统计栏、Tab 图标、提醒时间行上'

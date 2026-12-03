@@ -16,7 +16,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 OUT = r"D:\time-capsule\deliver\04_验证与过程材料"
-VERSION = "v1.0.0 / Git 8256ee8eab5dcd6a223fbc177750f42f87411397"
+VERSION = "v1.0.0 / Git d4292165291b57ec4fe6de03bc8b70252fe32b67"
 INK = RGBColor(0x1E, 0x24, 0x20)
 MUTED = RGBColor(0x6B, 0x6B, 0x66)
 GREEN = RGBColor(0x2C, 0x5F, 0x55)
@@ -192,7 +192,7 @@ def kv(doc, key, value):
 ENVS = [
     ("工程版本", VERSION),
     ("构建命令", r"cd <工程根目录> && build.cmd（内部调用 hvigorw assembleHap）"),
-    ("构建产物", r"entry\build\default\outputs\default\entry-default-unsigned.hap（810,767 字节）"),
+    ("构建产物", r"entry\build\default\outputs\default\entry-default-unsigned.hap（816,278 字节）"),
     ("运行环境", "HarmonyOS 7.0.0（API 26）模拟器 Mate 90 Pro，1280×2832，density 560"),
     ("部署方式", "hdc install -r <hap>，hdc shell aa start -a EntryAbility -b com.timecapsule.app"),
     ("数据核对", "hdc shell sqlite3 <应用沙箱>/…/rdb/timecapsule.db 查询 capsule 与 block 两张表"),
@@ -235,7 +235,7 @@ TESTS = [
      "一致。两条均显示，较近的一条在前，角标为 2", "通过"),
     ("T05", "异常/边界", "模拟器相册为空，无法走相册选图；改由构造含 PNG 的备份包 → 备份页「从备份恢复」→ 选中该包",
      "图片块能正常渲染，不出现空白",
-     "一致。恢复后媒体重新导入为 img_*.png，详情页以 file:// 前缀正常显示", "通过"),
+     "一致。恢复后媒体重新导入为 img_*.png，详情页以 file:// 前缀正常显示（该流程在 API 23 模拟器 Pura X View 上完成；本机 API 26 模拟器的系统文件选择器读不到 Docs 目录，只复验了导出方向）", "通过"),
     ("T06", "异常/边界", "把某条胶囊的 openAt 改到 1 小时后，进入其详情页",
      "仍为遮蔽态，不渲染正文",
      "一致。只显示锁形占位与剩余天数，正文与音频入口都不出现。截图 shots\\detail_sealed.jpeg", "通过"),
@@ -426,7 +426,7 @@ STAGES = [
      "258272a、3858010、2ccc255"),
     ("收尾", "2026-11-16", "空状态图示对齐原型",
      "首页空状态的虚线圈内补上竖向虚线胶囊与时针折线，配色取自原型实测 #C4C0B0。",
-     "8256ee8"),
+     "8256ee8、d429216"),
     ("材料阶段", "2026-12-03", "课程设计交付材料",
      "补 prompt.md（P1—P13 提问记录与 J1—J3 决策）、功能结构图与页面导航图、报告正文与七张表、"
      "运行截图与备用录屏；构建侧新增 SAC 规避补丁使工程在本机可复现构建。", "本次提交"),
