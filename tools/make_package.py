@@ -97,7 +97,7 @@ def main():
                 "运行截图与备用录屏可用于课堂展示。\n")
 
     # 打包 -------------------------------------------------------------
-    zip_path = os.path.join(PKG_ROOT, "张恒毅-学号待填.zip")
+    zip_path = os.path.join(PKG_ROOT, "张恒毅-250410079.zip")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for base, dirs, files in os.walk(PKG):
             for name in files:
