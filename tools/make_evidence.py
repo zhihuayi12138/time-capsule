@@ -334,8 +334,8 @@ PROBLEMS = [
         "fix": "新增 StoreKey.KEY_REMIND_HOUR / KEY_REMIND_MINUTE 两个偏好项；"
                "MinePage 改为内联 Row（原 @Builder rowArrow 是值传递，改值不会重绘）并新增 "
                "remindHour/remindMinute 两个 @Prop 与 remindLabel()；Index 新增 pickRemindTime() 调 showTimePickerDialog、"
-               "applyRemindTime()（第 354 行）写偏好后先撤销旧 reminderId 再 syncAll 重排；"
-               "ReminderService 新增 fireAt(openAt)（第 44 行）用配置的时分替换 openAt 的时分"
+               "applyRemindTime()（第 412 行）写偏好后先撤销旧 reminderId 再 syncAll 重排；"
+               "ReminderService 新增 fireAt(openAt)（第 47 行）用配置的时分替换 openAt 的时分"
                "（若当天该时刻已过则退回 openAt 本身），schedule() 与 describe() 都改用它。",
         "result": "09:00 改为 10:00 后立即生效，冷启动仍为 10:00；未修改的另一条胶囊保持 09:00。",
         "reg": "T09、T12",
@@ -380,14 +380,58 @@ PROBLEMS = [
         "lesson": "「不报错但不显示」优先怀疑资源定位方式（scheme / 相对路径），"
                   "而不是先去查文件是否存在。",
     },
+    {
+        "id": "P5",
+        "title": "详情页「提醒」行恒为「到期当天 09:00」，不跟随设置",
+        "type": "程序缺陷",
+        "symptom": "在「我的」把提醒时间改成 10:00 后，该行显示「当天 10:00」，"
+                   "但进入任一条待开启胶囊的详情页，「提醒」行仍然写「到期当天 09:00」，两处不一致。",
+        "repro": "「我的」→ 提醒时间改为 10:00 → 回胶囊架 → 打开一条待开启胶囊的详情。",
+        "locate": "DetailPage 的「提醒」行是 metaRow('提醒', '到期当天 09:00')，"
+                  "文案直接写在模板里，没有读 ReminderService 的 remindHour / remindMinute，"
+                  "也没有调用 fireAt()。也就是说提醒时刻在设置页是可配置的，在详情页却是另一份硬编码文案，"
+                  "同一件事在两处各写一遍，必然漂移。",
+        "fix": "DetailPage 新增 @Prop remindHour / remindMinute 从根页面传入，"
+               "新增 reminderText()（第 34 行）调用 ReminderService.fireAt(openAt, remindHour, remindMinute) 现算并格式化；"
+               "「提醒」行改为 metaRow('提醒', this.reminderText())；"
+               "ReminderService.fireAt() 的签名改为接收可选的 hour / minute 参数（第 47 行），默认取当前设置；"
+               "Index 的详情路由补传两个参数。",
+        "result": "改 10:00 后详情页「提醒」行同步显示「到期当天 10:00 提醒」；"
+                  "若开启时间本身晚于当天该时刻，fireAt 退回开启时间本身，显示为具体时间加「提醒」。",
+        "reg": "T12",
+        "lesson": "同一份业务文案不要在两处各写一遍：要么都从数据层现算，要么都走同一个格式化函数。",
+    },
+    {
+        "id": "P6",
+        "title": "点通知或桌面卡片只到首页，不落到对应胶囊详情",
+        "type": "程序缺陷",
+        "symptom": "到期通知与桌面服务卡片都能拉起应用，但打开的是首页胶囊架，"
+                   "用户还要自己再找那条胶囊点进去；卡片与通知里的「最近的一条」信息没有兑现。",
+        "repro": "在桌面添加时间胶囊卡片 → 点卡片 → 观察落点。",
+        "locate": "ReminderService 排提醒时已设 wantAgent.uri = timecapsule://detail/<id>，"
+                  "但 EntryAbility 没有实现 onNewWant，onCreate 也不解析 want，"
+                  "于是应用被拉起后这条 uri 无人处理；桌面卡片一侧 CapsuleCard.ets 的 postCardAction "
+                  "只传 params:{from:'card'}，没有带胶囊 id。两端都只做到「拉起应用」，没做到「定位到内容」。",
+        "fix": "新增 common/DeepLink.ets 统一解析：parse() 从 timecapsule://detail/<id> 或 parameters.capsuleId 取 id，"
+               "capture() 存入待办并自增 AppStorage 的 deepLinkSeq，take() 取走即清；"
+               "EntryAbility.onCreate 末尾与新增的 onNewWant()（第 38 行）都调 capture()，冷热两种时序都能接住；"
+               "Index 用 @StorageLink('deepLinkSeq') 加 @Watch 触发 onDeepLink()（第 98 行），"
+               "并在 bootstrap() 后 drainDeepLink()（第 120 行）补查一次，避免页面先于 Ability 就绪；"
+               "CardData.compose() 三个分支与 placeholder() 都带上 capsuleId，卡片 postCardAction 一并传出。",
+        "result": "用 aa start -U 以 timecapsule://detail/ 加胶囊 id 的 uri 冷启动，直接落到该胶囊详情；"
+                  "以 --ps capsuleId 加胶囊 id 热启动同样直达；hilog 可见 Ability onNewWant 与 UIContent OnNewWant。",
+        "reg": "T08",
+        "lesson": "「拉起应用」与「定位到内容」是两件事；want 里写了 uri 却没人解析，等于没写。",
+    },
 ]
 
 
 def doc_problems():
     doc = base_doc()
     head_meta(doc, "问题处理记录", "时间胶囊 TimeCapsule · 移动应用开发课程设计")
-    body(doc, "共 4 条，均为开发过程中真实复现并修复的问题，其中 3 条属于程序缺陷、1 条属于功能异常。"
-              "每条都记录了现象与复现步骤、定位依据、修改位置与回归测试编号。")
+    body(doc, "共 6 条，均为开发过程中真实复现并修复的问题，其中 5 条属于程序缺陷、1 条属于功能异常。"
+              "每条都记录了现象与复现步骤、定位依据、修改位置与回归测试编号。"
+              "报告 3.3 按模板只展开 P1、P2 两条，其余四条在此完整记录，供答辩备查。")
     for p in PROBLEMS:
         doc.add_heading("%s　%s" % (p["id"], p["title"]), level=1)
         kv(doc, "问题类型", p["type"])
