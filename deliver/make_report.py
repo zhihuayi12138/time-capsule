@@ -249,8 +249,8 @@ set_runs(pick(paras, '代表性核心功能及用户任务：'),
     '详情页内容处于遮蔽状态；把开启时间改到过去并重启后，卡片变为暖色到期态，点击能读到正文并播放语音。')
 
 p = pick(paras, '源码位置及必要片段：')
-set_runs(p, '源码位置及必要片段：状态迁移集中在 entry/src/main/ets/pages/Index.ets 的 confirmSeal()（第 209 行）'
-    '与 bootstrap()（第 96 行）。封存时必须先落库再排提醒，顺序不能反，否则可能出现提醒排好、数据却没存住：')
+set_runs(p, '源码位置及必要片段：状态迁移集中在 entry/src/main/ets/pages/Index.ets 的 confirmSeal()（第 262 行）'
+    '与 bootstrap()（第 143 行）。封存时必须先落库再排提醒，顺序不能反，否则可能出现提醒排好、数据却没存住：')
 add_code_after(p, [
     '// entry/src/main/ets/pages/Index.ets  confirmSeal()',
     'await this.persistOne(c);                                                  // 先落库',
@@ -282,8 +282,8 @@ set_runs(pick(paras, '技术选择与需求：'),
 set_runs(pick(paras, '相关实现：'),
     '相关实现：核心状态迁移代码见 3.1。媒体文件统一经 entry/src/main/ets/data/MediaRepo.ets 的 importUri()（第 39 行）'
     '复制进 filesDir/media，显示时经 toDisplayUri()（第 75 行）补上 file:// 前缀——ArkUI 的 Image 组件对裸沙箱路径'
-    '不报错但不出图，这是实测结论。备份由 entry/src/main/ets/data/BackupService.ets 的 exportAll()（第 29 行）与 '
-    'importFrom()（第 105 行）实现：前者把胶囊序列化为 capsules.json 连同被引用的媒体压成 zip，后者解压后整库替换。')
+    '不报错但不出图，这是实测结论。备份由 entry/src/main/ets/data/BackupService.ets 的 exportAll()（第 31 行）与 '
+    'importFrom()（第 107 行）实现：前者把胶囊序列化为 capsules.json 连同被引用的媒体压成 zip，后者解压后整库替换。')
 
 set_runs(pick(paras, '方案比较与验证结果：'),
     '方案比较与验证结果：（1）存储：A 用 RDB 建两张表，B 用 preferences 存一段 JSON。选 A，理由是胶囊会增长到几十条、'
@@ -305,7 +305,7 @@ P1 = [
 
     '修改的文件及方法：entry/src/main/ets/pages/EditorPage.ets——「+ 语音」改为打开录音弹层 openRecorder("")（第 197 行），'
     '录音期间复用同一个 recSheetEditId，确认时由 confirmRecording()（第 272 行）写块，取消时由 closeRecorder()'
-    '（第 213 行）删除未确认文件；entry/src/main/ets/data/AudioService.ets——start()（第 39 行）加 try/catch，'
+    '（第 210 行）删除未确认文件；entry/src/main/ets/data/AudioService.ets——start()（第 39 行）加 try/catch，'
     '失败时释放 recorder、fs.closeSync 关闭 fd、删掉半成品文件并写 lastError 与 hilog；'
     'stop()（第 101 行）末尾用 fs.statSync 检查文件大小，为 0 时按失败处理。',
 
@@ -322,9 +322,9 @@ P2 = [
 
     '修改的文件及方法：entry/src/main/ets/pages/MinePage.ets——提醒时间行改为内联 Row（不用 @Builder，避免值传递'
     '不重绘），新增 @Prop remindHour / remindMinute 与 remindLabel()；entry/src/main/ets/pages/Index.ets——新增'
-    'pickRemindTime() 与 applyRemindTime(hh, mm)（第 354 行），用 showTimePickerDialog 取值，写 preferences 后'
+    'pickRemindTime() 与 applyRemindTime(hh, mm)（第 412 行），用 showTimePickerDialog 取值，写 preferences 后'
     '撤销所有旧 reminderId 再 syncAll 重排；entry/src/main/ets/data/ReminderService.ets——新增 remindHour / '
-    'remindMinute 与 fireAt(openAt)（第 44 行），把「开启那天的某个时刻」与 openAt 取较晚者，schedule() 与 '
+    'remindMinute 与 fireAt(openAt)（第 47 行），把「开启那天的某个时刻」与 openAt 取较晚者，schedule() 与 '
     'describe() 都改走它。',
 
     '修复结果与回归测试编号：改成 10:00 后该行显示「当天 10:00」，冷启动后仍保留；把某条胶囊的 openAt 设在当天'
@@ -341,10 +341,10 @@ t3 = [
      'Python 3 与 Pillow（自绘原型与结构图）；立项书 DOCX 作为输入',
      '本人：确定页面清单与两条关键路径；核对配色、字号与立项书原稿一致；逐帧目视验收',
      '14 帧均为 537×1163，与立项书原稿同尺寸；取色与原稿一致'),
-    ('ArkTS 业务代码（26 个 .ets，共 4685 行）与模拟器验收',
+    ('ArkTS 业务代码（27 个 .ets，共 4889 行）与模拟器验收',
      'DevEco Studio 26.0.0.821、hvigor 6.26.4、hdc；AI 编码助手按需求生成与修改代码',
      '本人：提出缺陷现象、判断修复是否真正解决、决定取舍（如封存中的胶囊不给删除入口）；用 sqlite 与 hilog 复核落库结果',
-     '12 项测试记录全部通过；2 名目标用户试用均完整走完两个任务（见 5.3）；另有 2 项能力受模拟器环境限制未验证'),
+     '12 项测试记录全部通过；2 名目标用户试用均完整走完两个任务（见 5.3）；另有 3 项能力与验证路径受模拟器环境限制未完成（见 5.3）'),
 ]
 tb3 = table_after_caption('表3 ')
 for r, row in enumerate(t3, start=1):
@@ -431,7 +431,7 @@ set_runs(pick(paras, '测试环境与工程版本：'),
     'HarmonyOS SDK API 26（platformVersion 26.0.0.105，Release）。运行环境为模拟器实例 Mate 90 Pro，'
     '系统 HarmonyOS 7.0.0（API 26），1280×2832，density 560，x86_64，4GB 内存。'
     '工程版本：compatibleSdkVersion 与 targetSdkVersion 均为 26.0.0，versionName 1.0.0，'
-    '最终版本标识 ' + VER + '。全部测试均以 hdc install 安装未签名 HAP（816278 字节）后在模拟器执行，'
+    '最终版本标识 ' + VER + '。全部测试均以 hdc install 安装未签名 HAP（833631 字节）后在模拟器执行，'
     '数据核对使用 sqlite3 读取沙箱内的 timecapsule.db。')
 
 t4 = [
@@ -450,7 +450,9 @@ t4 = [
     ('T07', '关闭系统通知授权后封存一条胶囊', '界面如实提示提醒未排上',
      '一致。浮层提示「已经封存，但系统提醒没排上…」；「我的」页出现暖色警示行', '通过'),
     ('T08', '不依赖系统提醒，冷启动应用且存在已到期未读胶囊', '自动标记为可打开',
-     '一致。启动后卡片转暖色到期态，状态由 pending 转 opened，不重复推送（notified 置 1）', '通过'),
+     '一致。启动后卡片转暖色到期态，状态由 pending 转 opened，不重复推送（notified 置 1）。'
+     '同一轮还验证了深链：以 aa start -U "timecapsule://detail/cap_…" 冷启动、'
+     '以 --ps capsuleId cap_… 热启动，均直接落到该胶囊详情页', '通过'),
     ('T09', '提醒时间改为 10:00 后强制结束应用再启动', '设置保留，提醒时刻按 10:00 计算',
      '一致。该行显示「当天 10:00」，冷启动后仍保留', '通过'),
     ('T10', '同一胶囊的 openAt 分别设为未来与过去，比对详情形态', '未来为遮蔽、过去为展开，两者互斥',
@@ -458,7 +460,8 @@ t4 = [
     ('T11', '修复录音缺陷后重做 T02、T03', '录音可开始／停止，多段不串台',
      '一致。弹层录音正常，三段时长各自独立，取消后无残留文件', '通过'),
     ('T12', '修复提醒时间缺陷后重做 T09，并检查未改时间的另一条胶囊', '新时间生效，未改的仍为默认 09:00',
-     '一致。改后为 10:00，另一条仍 09:00', '通过'),
+     '一致。改后为 10:00，另一条仍 09:00；详情页「提醒」行同步显示「到期当天 10:00 提醒」'
+     '（修复前恒为 09:00）', '通过'),
 ]
 tb4 = table_after_caption('表4 ')
 for r, row in enumerate(t4, start=1):
@@ -505,15 +508,17 @@ TRIAL_PARAS = [
 add_body_before(paras, '仍未通过的测试与影响范围：', TRIAL_PARAS)
 
 set_runs(pick(paras, '仍未通过的测试与影响范围：'),
-    '仍未通过的测试与影响范围：两项能力与一项验证路径受运行环境限制未完成。第一，系统日历提醒在模拟器上无法排程（hilog 可见 '
+    '未通过的测试与影响范围：三项受运行环境限制未完成。第一，系统日历提醒在模拟器上无法排程（hilog 可见 '
     'VerifyCloudCapability failed、notification not allowed，且未签名 HAP 无证书），因此「到点自动弹通知」未验证，'
     '影响提醒的即时性——用户若长时间不打开应用，只能靠桌面卡片看到倒计时。第二，模拟器相册为空且 shell 无写入权限，'
-    '「从系统相册选图」未在真机验证，图片链路改用备份恢复方式验证（T05）。另有一项验证路径受限：本机 API 26 模拟器的系统文件选择器读不到 Docs 目录（「最近」与「我的手机」均为空白），「从备份恢复」的整链路是在 API 23 模拟器 Pura X View 上完成的，本机只复验了导出方向。三项均已在界面层做降级与如实提示（图 7），'
-    '不影响封存、查看、备份等主流程。')
+    '「从系统相册选图」未在真机验证，图片链路改用备份恢复方式验证（T05）。第三，本机 API 26 模拟器的系统文件选择器'
+    '读不到 Docs 目录（「最近」与「我的手机」均为空白），「从备份恢复」的整链路是在 API 23 模拟器上完成的，'
+    '本机只复验了导出方向与「选错文件时的兜底提示」。三项都不影响封存、查看、备份等主流程，'
+    '其中前两项已在界面层做了降级与如实提示。')
 
 # ============ 13. 第6章 ============
 set_runs(pick(paras, '完成工作与主要收获：'),
-    '完成工作与主要收获：本项目从一份立项书开始，最终交付一个可安装运行的应用：26 个 ArkTS 源文件共 4685 行，'
+    '完成工作与主要收获：本项目从一份立项书开始，最终交付一个可安装运行的应用：27 个 ArkTS 源文件共 4889 行，'
     '覆盖胶囊封存、多形态内容、到期提醒与兜底、胶囊架、备份导出与恢复、桌面服务卡片六块功能，'
     '并通过全部 12 条测试记录。收获有三点。一是理解了 ArkUI 的刷新模型：只有 @Prop / @Link / 独立子组件'
     '会随父状态重建，@Builder 的参数是值传递，普通成员变量改了不会重绘——这在统计栏、Tab 图标、提醒时间行上'
@@ -566,9 +571,9 @@ for txt in [
 # ============ 15. 附录 ============
 t6 = [
     ('R1', 'F1 胶囊封存 ／ 胶囊架、约定时间、封存确认弹层、详情·封存中',
-     'Index.confirmSeal()（第 209 行）、CapsuleRepo.save()（第 161 行）、DetailPage 遮蔽分支', 'T01、T06、T10'),
+     'Index.confirmSeal()（第 262 行）、CapsuleRepo.save()（第 161 行）、DetailPage 遮蔽分支', 'T01、T06、T10'),
     ('R2', 'F2 到期提醒 ／ 我的·提醒分组、到期卡片、桌面卡片',
-     'ReminderService.schedule()（第 56 行）、fireAt()（第 44 行）、Index.bootstrap()（第 96 行）、CardData.compose()（第 36 行）',
+     'ReminderService.schedule()（第 59 行）、fireAt()（第 47 行）、Index.bootstrap()（第 143 行）、CardData.compose()（第 36 行）',
      'T07、T08、T09、T12'),
     ('R3', 'F3 多形态内容 ／ 约定时间、详情·已开启',
      'EditorPage.openRecorder()（第 197 行）、confirmRecording()（第 272 行）、MediaRepo.importUri()（第 39 行）、AudioService.start()（第 39 行）',
@@ -585,7 +590,7 @@ t7 = [
     ('J2', '胶囊状态由四态收敛为三态（待开启／已开启／草稿），并把内容遮蔽做成详情页的状态差异',
      'model/Capsule.ets、HomePage.filterByTab()（第 29 行）、DetailPage 两个分支；T06、T10', 'prompt.md中J2'),
     ('J3', '提醒走双通道：reminderAgent 尽力排程加冷启动比对时间兜底，失败时界面如实提示',
-     'ReminderService.schedule()（第 56 行）、Index.bootstrap()（第 96 行）、MinePage 警示行；T07、T08', 'prompt.md中J3'),
+     'ReminderService.schedule()（第 59 行）、Index.bootstrap()（第 143 行）、MinePage 警示行；T07、T08', 'prompt.md中J3'),
 ]
 tb7 = table_after_caption('表7 ')
 for r, row in enumerate(t7, start=1):

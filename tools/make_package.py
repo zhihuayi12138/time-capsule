@@ -90,11 +90,14 @@ def main():
     # 顶层 README
     shutil.copy2(os.path.join(ROOT, "README.md"), os.path.join(PKG, "README.md"))
 
-    # 03 答辩 PPT 不提交，放一份说明避免被误认为漏交
-    note = os.path.join(PKG, "03_答辩PPT_本次不提交.txt")
-    with open(note, "w", encoding="utf-8") as f:
-        f.write("按本人安排，本次不提交答辩 PPT。报告第 4 章与 04_验证与过程材料 中的\n"
-                "运行截图与备用录屏可用于课堂展示。\n")
+    # 03 答辩 PPT（PPTX + PDF 各一份）------------------------------------
+    ppt_dst = os.path.join(PKG, "03_答辩PPT")
+    os.makedirs(ppt_dst)
+    ppt_src = os.path.join(ROOT, "deliver", "_review")
+    for name in os.listdir(ppt_src):
+        if name.lower().endswith((".pptx", ".pdf")):
+            shutil.copy2(os.path.join(ppt_src, name), os.path.join(ppt_dst, name))
+    assert os.path.isfile(os.path.join(ppt_dst, "时间胶囊答辩PPT.pptx")), "pptx missing"
 
     # 打包 -------------------------------------------------------------
     zip_path = os.path.join(PKG_ROOT, "张恒毅-250410079.zip")

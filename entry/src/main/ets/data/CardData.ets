@@ -45,18 +45,22 @@ export class CardData {
       data['title'] = due[0].title;
       data['hint'] = `今天有 ${due.length} 个约定到期`;
       data['count'] = pending.length;
+      data['capsuleId'] = due[0].id;
     } else if (near !== undefined) {
       data['mode'] = 'countdown';
       data['headline'] = `还有 ${TimeUtil.daysLeft(near.openAt)} 天`;
       data['title'] = near.title;
       data['hint'] = `${TimeUtil.formatDate(near.openAt)} 开启`;
       data['count'] = pending.length;
+      // 点卡片要能落到这一条上，所以把 id 一起推给卡片
+      data['capsuleId'] = near.id;
     } else {
       data['mode'] = 'empty';
       data['headline'] = '时间在走';
       data['title'] = '还没有和未来约定什么';
       data['hint'] = '点一下，写下此刻';
       data['count'] = 0;
+      data['capsuleId'] = '';
     }
     return data;
   }
@@ -68,7 +72,8 @@ export class CardData {
       'headline': '时间在走',
       'title': '正在读你的约定…',
       'hint': ' ',
-      'count': 0
+      'count': 0,
+      'capsuleId': ''
     };
   }
 

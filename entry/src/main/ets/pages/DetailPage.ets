@@ -4,6 +4,7 @@ import { TimeUtil } from '../common/TimeUtil';
 import { NavBar } from '../view/CommonViews';
 import { AudioService } from '../data/AudioService';
 import { MediaRepo } from '../data/MediaRepo';
+import { ReminderService } from '../data/ReminderService';
 
 /**
  * 胶囊详情 · 两状态
@@ -15,9 +16,28 @@ export struct DetailPage {
   @Link capsule: Capsule;
   /** 正在播放的块 id，空串表示没在播 */
   @State playingId: string = '';
+  /**
+   * 提醒时刻，由根页面从设置里读出来传下来。
+   * 之前这里写死「到期当天 09:00」，用户把提醒改成 10:00 后详情页仍显示 09:00，
+   * 两处说法不一致 —— 现在统一按 ReminderService.fireAt 的同一套规则算。
+   */
+  @Prop remindHour: number = ReminderService.remindHour;
+  @Prop remindMinute: number = ReminderService.remindMinute;
   onBack: () => void = () => {};
   /** 用户确认删除胶囊（只有已开启的才能删，封存中的不给删） */
   onDelete: () => void = () => {};
+
+  /**
+   * 提醒时间文案。规则与 ReminderService.fireAt 保持一致：
+   * 开启那天若是提醒时刻还没到，就退回开启时间本身。
+   */
+  private reminderText(): string {
+    const at = ReminderService.fireAt(this.capsule.openAt, this.remindHour, this.remindMinute);
+    if (at === this.capsule.openAt) {
+      return `${TimeUtil.format(this.capsule.openAt)} 提醒`;
+    }
+    return `到期当天 ${TimeUtil.formatClock(at)} 提醒`;
+  }
 
   aboutToDisappear(): void {
     AudioService.stopPlay();
@@ -129,7 +149,7 @@ export struct DetailPage {
         Divider().color(Color.line).strokeWidth(1)
         this.metaRow('开启时间', TimeUtil.format(this.capsule.openAt))
         Divider().color(Color.line).strokeWidth(1)
-        this.metaRow('提醒', '到期当天 09:00')
+        this.metaRow('提醒', this.reminderText())
       }
       .width('100%')
       .padding({ left: 16, right: 16 })

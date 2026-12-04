@@ -1,6 +1,8 @@
 import { fileIo as fs } from '@kit.CoreFileKit';
 import { picker } from '@kit.CoreFileKit';
 import { zlib } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 import { util } from '@kit.ArkTS';
 import { AppCtx } from '../common/AppCtx';
 import { BlockType, Capsule, CapsuleStatus, ContentBlock } from '../model/Capsule';
@@ -113,34 +115,56 @@ export class BackupService {
     }
 
     const work = `${AppCtx.exportDir()}/restore`;
-    BackupService.resetDir(work);
-    BackupService.ensureDir(work);
     const zipLocal = `${work}/backup.zip`;
-    const src = fs.openSync(uris[0], fs.OpenMode.READ_ONLY);
-    try {
-      const out = fs.openSync(zipLocal, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
-      try {
-        fs.copyFileSync(src.fd, out.fd);
-      } finally {
-        fs.closeSync(out);
-      }
-    } finally {
-      fs.closeSync(src);
-    }
-
     const unzipped = `${work}/unzipped`;
-    BackupService.ensureDir(unzipped);
-    await zlib.decompressFile(zipLocal, unzipped, {});
+    // 备份包是不可信输入：可能是坏 zip、改了后缀的图片、别的应用的文件。
+    // 解压与拷贝都可能抛错，这里统一兜住并返回可读的原因，
+    // 不要让它变成未处理的 Promise 拒绝（界面上会像"点了没反应"）。
+    try {
+      BackupService.resetDir(work);
+      BackupService.ensureDir(work);
+      const src = fs.openSync(uris[0], fs.OpenMode.READ_ONLY);
+      try {
+        const out = fs.openSync(zipLocal, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+        try {
+          fs.copyFileSync(src.fd, out.fd);
+        } finally {
+          fs.closeSync(out);
+        }
+      } finally {
+        fs.closeSync(src);
+      }
+      BackupService.ensureDir(unzipped);
+      await zlib.decompressFile(zipLocal, unzipped, {});
+    } catch (e) {
+      const err = e as BusinessError;
+      hilog.error(0x0001, 'TimeCapsule', 'restore unpack failed: %{public}d %{public}s',
+        err.code, err.message);
+      BackupService.removeTree(work);
+      return { ok: false, count: 0, message: '这个文件不是有效的备份包，请换一个' };
+    }
 
     const jsonPath = `${unzipped}/capsules.json`;
     if (!fs.accessSync(jsonPath)) {
+      BackupService.removeTree(work);
       return { ok: false, count: 0, message: '备份文件不完整，找不到 capsules.json' };
     }
-    const raw = MediaRepo.readText(jsonPath);
-    const parsed = BackupService.deserialize(raw, `${unzipped}/media`);
+    let parsed: Capsule[] = [];
+    try {
+      const raw = MediaRepo.readText(jsonPath);
+      parsed = BackupService.deserialize(raw, `${unzipped}/media`);
+    } catch (e) {
+      const err = e as BusinessError;
+      hilog.error(0x0001, 'TimeCapsule', 'restore parse failed: %{public}d %{public}s',
+        err.code, err.message);
+      BackupService.removeTree(work);
+      return { ok: false, count: 0, message: '备份内容读不出来，文件可能已损坏' };
+    }
 
+    // 顺序：先解析成功再清库。损坏的包不应该先把用户现有数据清掉。
     await CapsuleRepo.clearAll();
     await CapsuleRepo.saveAll(parsed);
+    BackupService.removeTree(work);
     return { ok: true, count: parsed.length, message: '' };
   }
 

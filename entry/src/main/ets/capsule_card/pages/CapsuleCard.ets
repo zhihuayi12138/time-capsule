@@ -18,6 +18,8 @@ struct CapsuleCard {
   @LocalStorageProp('hint') hint: string = '点一下，写下此刻';
   /** 待开启总数 */
   @LocalStorageProp('count') count: number = 0;
+  /** 卡片上展示的那条胶囊 id，点卡片时带出去，才能落到详情 */
+  @LocalStorageProp('capsuleId') capsuleId: string = '';
 
   private isDue(): boolean {
     return this.mode === 'due';
@@ -76,7 +78,9 @@ struct CapsuleCard {
         action: 'router',
         abilityName: 'EntryAbility',
         params: {
-          from: 'card'
+          from: 'card',
+          // 带上卡片当前展示的那条胶囊，EntryAbility 会解析成深链直达详情
+          capsuleId: this.capsuleId
         }
       });
     })

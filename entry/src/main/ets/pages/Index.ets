@@ -1,4 +1,6 @@
 import { Color, Font, Size } from '../common/Tokens';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { Capsule, CapsuleStatus, ContentBlock, hasCapsuleContent } from '../model/Capsule';
 import { TimeUtil } from '../common/TimeUtil';
 import { Routes, StoreKey } from '../common/Constants';
@@ -11,10 +13,11 @@ import { PrimaryButton } from '../view/CommonViews';
 import { CapsuleRepo } from '../data/CapsuleRepo';
 import { SettingsRepo } from '../data/SettingsRepo';
 import { ReminderService } from '../data/ReminderService';
-import { BackupService } from '../data/BackupService';
+import { BackupService, ImportResult } from '../data/BackupService';
 import { MediaRepo } from '../data/MediaRepo';
 import { AudioService } from '../data/AudioService';
 import { CardData } from '../data/CardData';
+import { DeepLink } from '../common/DeepLink';
 
 /**
  * 根页面。
@@ -60,6 +63,11 @@ struct Index {
   private tabsCtl: TabsController = new TabsController();
   /** 每 30 秒触发一次重算，让倒计时与到期态自然翻页 */
   private tick: number = -1;
+  /**
+   * 深链序列号：Ability 每次收到新的 Want 就把它加一，这里据此跳转。
+   * 键名必须与 DeepLink.KEY_SEQ 一致（装饰器只接受字面量）。
+   */
+  @StorageLink('deepLinkSeq') @Watch('onDeepLink') deepLinkSeq: number = 0;
 
   static emptyCapsule(): Capsule {
     return {
@@ -80,6 +88,45 @@ struct Index {
     this.tick = setInterval(() => {
       this.nowMs = Date.now();
     }, 30000);
+  }
+
+  /**
+   * 从提醒或桌面卡片进来时跳到对应胶囊。
+   * 数据可能还没读完（bootstrap 是异步的），所以这里等 loading 结束再查。
+   * 找不到这条胶囊就不跳 —— 它可能已经被删了，停在首页比空详情页更合理。
+   */
+  private async onDeepLink(): Promise<void> {
+    const id = DeepLink.take();
+    if (id.length === 0) {
+      return;
+    }
+    // 等首次读库完成，最多等 3 秒
+    let waited = 0;
+    while (this.loading && waited < 3000) {
+      await new Promise<void>((resolve) => setTimeout(() => resolve(), 100));
+      waited += 100;
+    }
+    const target = this.capsules.find((c: Capsule) => c.id === id);
+    if (target === undefined) {
+      return;
+    }
+    await this.openCapsule(target);
+  }
+
+  /**
+   * bootstrap 结束后补一次深链检查。
+   * 冷启动时 Ability 的 onCreate 先于页面 aboutToAppear，@Watch 可能一次都不触发。
+   */
+  private async drainDeepLink(): Promise<void> {
+    if (!DeepLink.hasPending()) {
+      return;
+    }
+    const id = DeepLink.take();
+    const target = this.capsules.find((c: Capsule) => c.id === id);
+    if (target === undefined) {
+      return;
+    }
+    await this.openCapsule(target);
   }
 
   aboutToDisappear(): void {
@@ -126,12 +173,18 @@ struct Index {
         }
       }
     } catch (e) {
+      // 启动失败不能白屏，但也不能假装"你还没有胶囊"——
+      // 用户会以为数据丢了。这里如实说一句，列表保持为空。
       this.capsules = [];
+      hilog.error(0x0001, 'TimeCapsule', 'bootstrap failed: %{public}s', JSON.stringify(e));
+      this.showToast('读取本地数据失败，请重启应用再试');
     } finally {
       this.loading = false;
     }
     // 应用一打开就把卡片对齐一次，避免桌面还停在昨天的数字
     CardData.pushAll(this.capsules);
+    // 冷启动时 Ability 先收到 Want，这里读到之后直接落页
+    await this.drainDeepLink();
   }
 
   private showToast(msg: string): void {
@@ -391,8 +444,22 @@ struct Index {
     }
   }
 
+  /**
+   * 从备份恢复。
+   * 备份包是不可信输入：用户可能在文件选择器里选中一个损坏的 zip、改了后缀的照片，
+   * 甚至是别的应用的文件。所以这里必须整体兜住 —— 抛出去就是未处理的 Promise 拒绝，
+   * 界面上什么都不会发生，用户以为点了没反应。
+   */
   private async onImport(): Promise<void> {
-    const result = await BackupService.importFrom();
+    let result: ImportResult;
+    try {
+      result = await BackupService.importFrom();
+    } catch (e) {
+      const err = e as BusinessError;
+      hilog.error(0x0001, 'TimeCapsule', 'import failed: %{public}d %{public}s', err.code, err.message);
+      this.showToast('这个文件不是有效的备份包，请换一个');
+      return;
+    }
     if (!result.ok) {
       this.showToast(result.message.length === 0 ? '恢复失败' : result.message);
       return;
@@ -567,6 +634,8 @@ struct Index {
       NavDestination() {
         DetailPage({
           capsule: this.current,
+          remindHour: this.remindHour,
+          remindMinute: this.remindMinute,
           onBack: () => {
             this.stack.pop();
           },

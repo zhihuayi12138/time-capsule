@@ -37,14 +37,17 @@ export class ReminderService {
   /**
    * 算出这条胶囊实际该在什么时候提醒。
    *
-   * 规则：取「开启那天的 remindHour:remindMinute」；
+   * 规则：取「开启那天的 hour:minute」；
    * 若那一刻早于 openAt（例如 15:00 开启、提醒设在 09:00），
    * 就退回到 openAt 本身 —— 提前提醒一个还打不开的胶囊是噪音。
+   *
+   * hour / minute 允许外部传入：详情页需要用页面上的设置值来显示，
+   * 直接读静态字段会在「我的」改完时间、详情页还没重建时显示旧值。
    */
-  static fireAt(openAt: number): number {
+  static fireAt(openAt: number, hour: number = ReminderService.remindHour,
+    minute: number = ReminderService.remindMinute): number {
     const d = new Date(openAt);
-    const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(),
-      ReminderService.remindHour, ReminderService.remindMinute, 0, 0).getTime();
+    const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hour, minute, 0, 0).getTime();
     return at < openAt ? openAt : at;
   }
 
