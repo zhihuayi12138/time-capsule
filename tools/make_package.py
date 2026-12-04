@@ -58,9 +58,13 @@ def copy_project(src, dst):
 
 
 def main():
-    if os.path.isdir(PKG_ROOT):
-        shutil.rmtree(PKG_ROOT)
+    # 只清自己的 staging 与自己的 zip：deliver_pkg 下还可能放着同学的包
+    if os.path.isdir(PKG):
+        shutil.rmtree(PKG)
     os.makedirs(PKG)
+    own_zip = os.path.join(PKG_ROOT, "张恒毅-250410079.zip")
+    if os.path.isfile(own_zip):
+        os.remove(own_zip)
 
     # 01 项目工程 -------------------------------------------------------
     proj = os.path.join(PKG, "01_项目工程")
@@ -102,13 +106,13 @@ def main():
             shutil.copy2(os.path.join(ppt_src, name), os.path.join(ppt_dst, name))
     assert os.path.isfile(os.path.join(ppt_dst, "时间胶囊答辩PPT.pptx")), "pptx missing"
 
-    # 打包 -------------------------------------------------------------
+    # 打包：压缩包根目录直接是 01_项目工程 等五项，不再多套一层文件夹
     zip_path = os.path.join(PKG_ROOT, "张恒毅-250410079.zip")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for base, dirs, files in os.walk(PKG):
             for name in files:
                 full = os.path.join(base, name)
-                rel = os.path.relpath(full, PKG_ROOT)
+                rel = os.path.relpath(full, PKG)
                 z.write(full, rel)
     size = os.path.getsize(zip_path)
     print("zip:", zip_path, "%.2f MB" % (size / 1024 / 1024))
