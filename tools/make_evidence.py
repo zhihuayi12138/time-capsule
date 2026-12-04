@@ -16,7 +16,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 OUT = r"D:\time-capsule\deliver\04_验证与过程材料"
-VERSION = "v1.0.0 / Git d4292165291b57ec4fe6de03bc8b70252fe32b67"
+VERSION = "v1.0.0 / Git 2ebb87ec1934d1091c6b18ba8e0a9e2f3fa04e0f"
 INK = RGBColor(0x1E, 0x24, 0x20)
 MUTED = RGBColor(0x6B, 0x6B, 0x66)
 GREEN = RGBColor(0x2C, 0x5F, 0x55)
@@ -467,7 +467,7 @@ def doc_trial():
     kv(doc, "试用方式", "面对面，本人在旁观察并记录，不提示操作步骤")
     kv(doc, "试用人数", "2 名目标用户（要求至少 2 名，已满足）")
     kv(doc, "运行环境", "HarmonyOS 7.0.0 / API 26 模拟器 Mate 90 Pro（1280×2832），"
-                        "应用版本 v1.0.0 / Git d4292165291b57ec4fe6de03bc8b70252fe32b67")
+                        "应用版本 v1.0.0 / Git 2ebb87ec1934d1091c6b18ba8e0a9e2f3fa04e0f")
     kv(doc, "试用任务", "任务一：新建一个胶囊并封存；任务二：打开一个到期胶囊查看内容")
     body(doc, "")
 

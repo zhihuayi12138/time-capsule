@@ -6,8 +6,8 @@
 
 本仓库当前阶段：**阶段六 已完成**（六阶段全部落地：数据持久化、图片音频、到期提醒、备份导出、桌面卡片全部接通，并在 HarmonyOS 7.0.0 / API 26 模拟器上端到端跑通、逐页验收）。
 
-- **最终版本标识**：`v1.0.0`，Git 提交 `d4292165291b57ec4fe6de03bc8b70252fe32b67`
-- **应用源码提交**：`d4292165291b57ec4fe6de03bc8b70252fe32b67`（此后仅文档与材料变更，源码未再修改）
+- **最终版本标识**：`v1.0.0`，Git 提交 `2ebb87ec1934d1091c6b18ba8e0a9e2f3fa04e0f`
+- **应用源码提交**：`2ebb87ec1934d1091c6b18ba8e0a9e2f3fa04e0f`（此后仅文档与材料变更，源码未再修改）
 - **仓库地址**：https://github.com/zhihuayi12138/time-capsule
 - **运行截图与录屏**：`deliver\shots\`（5 张）与 `deliver\04_验证与过程材料\核心流程演示_备用录屏.mp4`（62 秒）
 
@@ -39,6 +39,8 @@ build.cmd clean      # 先清理再编译
 > 分散在 `openharmony\previewer\common\bin` 等其他目录，直接调用 hvigor 会报
 > `An Application Control policy has blocked this file`。`build.cmd` 已把这些目录拼进 PATH。
 >
+> **构建前必读**：hvigor 对工程路径有检查（`00306003 Specification Limit Violation`），路径里不能出现中文字符。因此从提交包解压后，请先把 `01_项目工程` 整个目录拷到一个纯英文路径（例如 `D:/capsule`）再执行 `build.cmd`。已实测：同样一份源码在 `D:/capsule` 下能构建成功，在含中文的路径下会直接被这条检查拒绝。
+
 > **本机踩坑记录（二）**：另一台机器上 Windows 智能应用控制（Smart App Control）会拦截
 > SDK 里未签名的 `liblz4_shared.dll`，使资源编译报 `Error Code: 11201001`。
 > 该 DLL 只在媒体压缩插件被加载时才会用到，因此 `build.cmd` 通过
@@ -286,7 +288,7 @@ zip 内含 `capsules.json` + `media/`。`formatVersion: 1`，恢复时**整库�
 | 验证与过程材料 | 仓库内 `deliver\04_验证与过程材料\`；提交包内 `04_验证与过程材料\`（测试记录、问题处理记录、开发记录、用户试用记录、备用录屏） |
 | 报告插图与运行截图 | 仓库内 `deliver\figures\`、`deliver\shots\`；提交包内 `04_验证与过程材料\报告插图\`、`运行截图\` |
 | 开发提示词与决策记录 | 根目录 `prompt.md`（J1—J3 为报告引用的大项决策） |
-| 答辩 PPT | 本次不提交 |
+| 答辩 PPT（PPTX / PDF） | 仓库内 `deliver/03_答辩PPT/`；提交包内 `03_答辩PPT/`（6 页主讲 + 4 页技术备查） |
 
 **鸿程智学 PBL 平台答辩记录**：任务名称「移动应用开发课程设计 · 时间胶囊 TimeCapsule」，平台提交与答辩记录位置为「鸿程智学 PBL 平台 · 移动应用开发 2026—2027 学年 · 本人账号提交记录」（课堂展示 3 分钟，另附本节与报告第 5 章作为备查）。若教学平台的任务命名与本处不一致，以平台实际任务名为准。
 

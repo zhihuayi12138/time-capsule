@@ -18,7 +18,7 @@ OUT = os.path.join(OUT_DIR, '时间胶囊-移动应用开发课程设计报告.d
 FIG = r'D:\time-capsule\deliver\figures'
 SHOT = r'D:\time-capsule\deliver\shots'
 
-VER = 'v1.0.0 / Git 提交 d4292165291b57ec4fe6de03bc8b70252fe32b67'
+VER = 'v1.0.0 / Git 提交 2ebb87ec1934d1091c6b18ba8e0a9e2f3fa04e0f'
 FIGW = 7.2      # 手机截图宽度 cm
 
 STYLE = {s.name: s.style_id for s in docx.Document(SRC).styles}

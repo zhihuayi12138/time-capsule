@@ -65,3 +65,6 @@ tools/_*.py
 # 临时构建/调试目录
 /build_tmp/
 /_incoming/
+
+# 第三方评审意见（不随提交包分发）
+/deliver/_review/

@@ -29,6 +29,9 @@ def _skip_file(name):
         return True
     if name.startswith(PROJ_EXCLUDE_PREFIX):
         return True
+    # tools/_*.py are one-off patch scripts, not part of the deliverable
+    if name.startswith("_") and name.endswith(".py"):
+        return True
     # l1.json / l12.json style layout dumps
     if name.startswith("l") and name[1:].split(".")[0].isdigit() and name.endswith(".json"):
         return True
@@ -93,7 +96,7 @@ def main():
     # 03 答辩 PPT（PPTX + PDF 各一份）------------------------------------
     ppt_dst = os.path.join(PKG, "03_答辩PPT")
     os.makedirs(ppt_dst)
-    ppt_src = os.path.join(ROOT, "deliver", "_review")
+    ppt_src = os.path.join(ROOT, "deliver", "03_答辩PPT")
     for name in os.listdir(ppt_src):
         if name.lower().endswith((".pptx", ".pdf")):
             shutil.copy2(os.path.join(ppt_src, name), os.path.join(ppt_dst, name))
